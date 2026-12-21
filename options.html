@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات مترجم سریع صفحه وب</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-brand">
+        <img src="icons/icon48.png" alt="لوگو" class="logo">
+        <div>
+          <h1>تنظیمات مترجم سریع صفحه وب</h1>
+          <p>مدیریت موتور ترجمه، زبان‌های پیش‌فرض و پل ارتباطی ChatGPT Translate وب</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="card">
+      <form id="settingsForm" novalidate>
+        <section class="group">
+          <h2>تنظیمات عمومی ترجمه</h2>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="engine">موتور ترجمه پیش‌فرض</label>
+              <select id="engine">
+                <option value="google">گوگل ترنسلیت (رایگان، بدون کلید API)</option>
+                <option value="chatgpt_web">ChatGPT Translate وب (chatgpt.com/translate، بدون کلید API)</option>
+              </select>
+            </div>
+
+            <div class="field checkbox-wrap">
+              <label class="checkbox-label" for="autoRtl">
+                <input type="checkbox" id="autoRtl">
+                <span>چیدمان خودکار راست‌به‌چپ (RTL) برای زبان‌های فارسی و عربی</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="sourceLang">زبان مبدأ پیش‌فرض</label>
+              <select id="sourceLang"></select>
+            </div>
+
+            <div class="field">
+              <label for="targetLang">زبان مقصد پیش‌فرض</label>
+              <select id="targetLang"></select>
+            </div>
+          </div>
+
+          <div class="hint">
+            در حالت <strong>ChatGPT Translate وب</strong> نیازی به کلید API نیست؛ افزونه از نشست فعال شما در تب <code>https://chatgpt.com/translate</code> استفاده می‌کند و اگر تبی باز نباشد، آن را به‌صورت خودکار در پس‌زمینه باز می‌کند.
+            <button type="button" id="openChatGptTabBtn" class="inline-btn">باز کردن و بررسی تب ChatGPT Translate</button>
+          </div>
+        </section>
+
+        <details class="advanced-section">
+          <summary>تنظیمات پیشرفته (سلکتورهای CSS، اندازه دسته و زمان انتظار)</summary>
+          <div class="advanced-body">
+            <p class="hint-sm">
+              اگر OpenAI ظاهر صفحه <code>chatgpt.com/translate</code> را تغییر داد و افزونه نتوانست کادر ورودی یا خروجی را پیدا کند، می‌توانید CSS Selector دقیق آن‌ها را اینجا وارد کنید. در حالت عادی این فیلدها را خالی بگذارید تا افزونه از تشخیص هوشمند چندمرحله‌ای استفاده کند.
+            </p>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="chatgptBatchItems">تعداد بخش در هر دسته</label>
+                <input type="number" id="chatgptBatchItems" min="1" max="40" step="1">
+              </div>
+
+              <div class="field">
+                <label for="chatgptBatchChars">حداکثر کاراکتر در هر دسته</label>
+                <input type="number" id="chatgptBatchChars" min="300" max="4000" step="100">
+              </div>
+
+              <div class="field">
+                <label for="chatgptTimeoutSec">مهلت انتظار پاسخ (ثانیه)</label>
+                <input type="number" id="chatgptTimeoutSec" min="10" max="180" step="5">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="chatgptInputSelector">CSS Selector کادر متن ورودی</label>
+                <input type="text" id="chatgptInputSelector" class="ltr" placeholder='textarea[data-testid="source-input"]'>
+              </div>
+
+              <div class="field">
+                <label for="chatgptOutputSelector">CSS Selector کادر متن ترجمه‌شده</label>
+                <input type="text" id="chatgptOutputSelector" class="ltr" placeholder='[data-testid="translation-output"]'>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="chatgptSourceLangSelector">CSS Selector انتخاب زبان مبدأ</label>
+                <input type="text" id="chatgptSourceLangSelector" class="ltr" placeholder='اختیاری'>
+              </div>
+
+              <div class="field">
+                <label for="chatgptTargetLangSelector">CSS Selector انتخاب زبان مقصد</label>
+                <input type="text" id="chatgptTargetLangSelector" class="ltr" placeholder='اختیاری'>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div id="statusMsg" class="status-msg hidden" role="status" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn" class="btn btn-primary">ذخیره تنظیمات</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost">بازگردانی پیش‌فرض‌ها</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="credit-footer">
+      ساخته شده با <span aria-hidden="true">❤️</span> در <a href="https://raystudio.ir" target="_blank" rel="noopener noreferrer">رای استودیو</a>
+    </footer>
+  </div>
+
+  <script src="languages.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

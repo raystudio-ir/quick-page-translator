@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "مترجم سریع صفحه وب (گوگل و ChatGPT)",
+  "short_name": "مترجم صفحه",
+  "version": "2.4.1",
+  "description": "ترجمه یک‌کلیکه صفحات وب با گوگل ترنسلیت یا سرویس وب ChatGPT Translate (بدون نیاز به کلید API) با پشتیبانی کامل از راست‌به‌چپ.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://clients5.google.com/*",
+    "https://translate.google.com/*",
+    "https://chatgpt.com/*",
+    "https://*.chatgpt.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/translate*"
+      ],
+      "js": [
+        "chatgpt-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ترجمه سریع صفحه",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

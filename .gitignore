@@ -1,0 +1,22 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local build / release archives
+*.zip
+*.crx
+*.pem
+dist/
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+*.log
